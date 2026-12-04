@@ -29,7 +29,16 @@
 - but in case of user-defined network, we might also the name of the container instead of the IP - how ==> because the dns is configured automatically 
 - ===>docker exec alpine_container ping alpine_container_2
 
-
+# COMMUNICATION between containers having different docker network
+---
+- The containers having different networks can't communicate with each other, one can prove that running ===> docker exec 'container-1-name' ping 'container-2-name. The output will be 
+ping: bad address 'alpine_container_1'
+- *then how can we communicate the container connected to a container connected to another network*
+- by using the command ===> docker network connect 'user-defined network name' 'container name of bridge network'
+- **Verification**
+===> docker exec 'user-defined network container' ping 'bridge-network-container'
+- *Disconnect*
+===> docker network disconnect 'user-defined network name' 'container name of bridge network'
 
 COMMAND 
 ---
@@ -46,3 +55,9 @@ docker exec busybox_container ping 172.17.0.2
 docker network create ishnet
 
 docker run -itd --network='network-name' --rm --name=alpine_container alpine
+
+docker network connect ishnet busybox_container
+
+ docker exec alpine_container ping busybox_container
+
+docker network disconnect ishnet busybox_container 
