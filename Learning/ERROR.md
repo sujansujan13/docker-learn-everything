@@ -1,7 +1,5 @@
 pnpm: not found — pnpm is not installed or enabled inside the Docker image.
 
-
-
 Cannot find matching keyid — the older Corepack bundled with your Node 20 image cannot verify the pnpm package signature.
 
 The issue is that pnpm is not installed, and the older Corepack has a signature verification problem.
